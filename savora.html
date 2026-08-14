@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SAVORA — restaurante contemporâneo. Projeto conceitual desenvolvido pela ZELVON." />
+  <title>SAVORA — Sabores que ficam na memória</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --background: #0C0B09;
+      --surface: #15120E;
+      --cream: #F2E8D5;
+      --gold: #C99A55;
+      --white: #FAF8F3;
+      --gray: #A9A39A;
+      --line: rgba(255,255,255,.12);
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Manrope", sans-serif;
+      background: var(--background);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { width: 100%; display: block; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    section { position: relative; }
+    .container { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
+    .eyebrow {
+      font-size: .74rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    h1, h2, h3, .brand {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+    }
+    h2 {
+      font-size: clamp(2.5rem, 5vw, 4.8rem);
+      line-height: .98;
+      letter-spacing: -.035em;
+    }
+    p { color: var(--gray); }
+    .btn {
+      min-height: 52px;
+      padding: 0 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: .72rem;
+      font-weight: 700;
+      transition: .3s ease;
+    }
+    .btn-primary { background: var(--gold); color: #17110a; }
+    .btn-primary:hover { background: #dfb36f; transform: translateY(-2px); }
+    .btn-outline { border-color: rgba(255,255,255,.38); color: var(--white); background: transparent; }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .text-link {
+      position: relative;
+      display: inline-block;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .text-link::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -6px;
+      width: 0; height: 1px;
+      background: currentColor;
+      transition: width .3s ease;
+    }
+    .text-link:hover::after { width: 100%; }
+
+    /* HEADER */
+    .header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 1000;
+      transition: background .35s ease, border-color .35s ease, backdrop-filter .35s ease;
+      border-bottom: 1px solid transparent;
+    }
+    .header.scrolled {
+      background: rgba(12,11,9,.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-color: var(--line);
+    }
+    .nav {
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .brand {
+      font-size: 2rem;
+      letter-spacing: .14em;
+      color: var(--cream);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      font-size: .76rem;
+    }
+    .nav-links a { color: rgba(255,255,255,.78); transition: .25s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .menu-toggle {
+      width: 44px; height: 44px;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.18);
+      display: none;
+      place-items: center;
+      color: white;
+      font-size: 1.25rem;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(8,7,5,.88) 0%, rgba(8,7,5,.58) 46%, rgba(8,7,5,.28) 75%, rgba(8,7,5,.55) 100%),
+        url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=90") center/cover no-repeat;
+    }
+    .hero::after {
+      content:"";
+      position:absolute;
+      inset:auto 0 0;
+      height:190px;
+      background:linear-gradient(transparent,var(--background));
+      pointer-events:none;
+    }
+    .hero-content {
+      padding-top: 90px;
+      max-width: 790px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero h1 {
+      font-size: clamp(4rem, 8.5vw, 8rem);
+      line-height: .82;
+      letter-spacing: -.045em;
+      margin-bottom: 28px;
+    }
+    .hero h1 em { color: var(--gold); font-style: italic; }
+    .hero-copy { max-width: 610px; font-size: 1.02rem; color: rgba(255,255,255,.72); }
+    .hero-buttons { display:flex; flex-wrap:wrap; gap:12px; margin-top:34px; }
+    .hero-meta {
+      position:absolute;
+      z-index:3;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:26px;
+      width:min(calc(100% - 40px), var(--max));
+      display:flex;
+      justify-content:space-between;
+      color:rgba(255,255,255,.63);
+      font-size:.74rem;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+
+    /* EXPERIENCE */
+    .experience {
+      padding: 120px 0;
+      background: var(--cream);
+      color: #1a1712;
+    }
+    .experience-grid {
+      display:grid;
+      grid-template-columns: .95fr 1.05fr;
+      align-items:center;
+      gap: clamp(45px, 8vw, 110px);
+    }
+    .experience-image {
+      height: 660px;
+      overflow:hidden;
+    }
+    .experience-image img { height:100%; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+    .experience-image:hover img { transform:scale(1.035); }
+    .experience .eyebrow { color:#8f6532; }
+    .experience p { color:#655e54; font-size:1.02rem; margin:28px 0 35px; max-width:570px; }
+    .features { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; border-top:1px solid rgba(0,0,0,.13); padding-top:28px; }
+    .feature strong {
+      display:block;
+      font-family:"Cormorant Garamond",serif;
+      font-size:1.28rem;
+      line-height:1.05;
+      color:#1b1711;
+    }
+    .feature span { display:block; color:#8c8274; font-size:.74rem; margin-top:8px; }
+
+    /* DISHES */
+    .dishes { padding:120px 0; }
+    .section-head {
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:30px;
+      margin-bottom:55px;
+    }
+    .section-head p { max-width:430px; }
+    .dish-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .dish-card {
+      background:var(--surface);
+      border:1px solid rgba(255,255,255,.08);
+      overflow:hidden;
+    }
+    .food-image { height:390px; overflow:hidden; position:relative; }
+    .food-image img { height:100%; transition:transform .7s cubic-bezier(.2,.8,.2,1); }
+    .food-image::after {
+      content:"Ver detalhes →";
+      position:absolute;
+      left:22px; bottom:20px;
+      padding:10px 14px;
+      background:rgba(12,11,9,.78);
+      backdrop-filter:blur(12px);
+      font-size:.72rem;
+      letter-spacing:.08em;
+      opacity:0;
+      transform:translateY(8px);
+      transition:.3s;
+    }
+    .dish-card:hover .food-image img { transform:scale(1.04); }
+    .dish-card:hover .food-image::after { opacity:1; transform:none; }
+    .dish-info { padding:25px; }
+    .dish-top { display:flex; gap:18px; justify-content:space-between; align-items:start; }
+    .dish-info h3 { font-size:1.75rem; line-height:1; }
+    .price { color:var(--gold); font-weight:700; white-space:nowrap; }
+    .dish-info p { font-size:.87rem; margin-top:12px; }
+    .concept-note { color:#777169; font-size:.72rem; margin-top:18px; }
+    .center-action { text-align:center; margin-top:38px; }
+
+    /* MENU */
+    .menu-section { padding:115px 0; background:#11100d; }
+    .menu-wrap { max-width:920px; margin:auto; }
+    .menu-title { text-align:center; margin-bottom:42px; }
+    .menu-tabs {
+      display:flex;
+      justify-content:center;
+      gap:8px;
+      overflow:auto;
+      scrollbar-width:none;
+      margin-bottom:38px;
+      padding-bottom:4px;
+    }
+    .menu-tabs::-webkit-scrollbar { display:none; }
+    .menu-tab {
+      border:1px solid var(--line);
+      color:var(--gray);
+      background:transparent;
+      padding:12px 18px;
+      white-space:nowrap;
+      transition:.25s;
+    }
+    .menu-tab.active, .menu-tab:hover { color:#17110a; background:var(--gold); border-color:var(--gold); }
+    .menu-panel { display:none; }
+    .menu-panel.active { display:block; animation:fade .35s ease; }
+    @keyframes fade { from{opacity:0;transform:translateY(7px)} to{opacity:1;transform:none} }
+    .menu-item { padding:20px 0; border-bottom:1px solid var(--line); }
+    .menu-item-line {
+      display:grid;
+      grid-template-columns:auto 1fr auto;
+      align-items:center;
+      gap:14px;
+    }
+    .menu-item h3 { font-size:1.45rem; }
+    .menu-dots { border-bottom:1px dotted rgba(255,255,255,.25); transform:translateY(3px); }
+    .menu-item p { font-size:.82rem; margin-top:4px; }
+
+    /* CINEMATIC */
+    .cinematic {
+      min-height:620px;
+      display:flex;
+      align-items:center;
+      background:
+        linear-gradient(rgba(7,6,5,.52),rgba(7,6,5,.7)),
+        url("https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=2000&q=90") center/cover fixed;
+    }
+    .cinematic-content { max-width:700px; }
+    .cinematic h2 { margin-bottom:22px; }
+    .cinematic p { max-width:600px; font-size:1rem; color:rgba(255,255,255,.72); margin-bottom:30px; }
+
+    /* STORY */
+    .story { padding:120px 0; }
+    .story-grid { display:grid; grid-template-columns:1fr 1fr; gap:85px; align-items:center; }
+    .story-copy p { margin-top:25px; max-width:560px; }
+    .story-images { position:relative; min-height:630px; }
+    .story-img-main { width:76%; height:520px; object-fit:cover; margin-left:auto; }
+    .story-img-small {
+      position:absolute;
+      width:50%;
+      height:330px;
+      object-fit:cover;
+      left:0;
+      bottom:0;
+      border:12px solid var(--background);
+    }
+
+    /* GALLERY */
+    .gallery { padding:115px 0; background:var(--cream); color:#1a1712; }
+    .gallery .eyebrow { color:#8f6532; }
+    .gallery-grid {
+      display:grid;
+      grid-template-columns:1.35fr .65fr 1fr;
+      grid-template-rows:280px 220px;
+      gap:12px;
+      margin-top:48px;
+    }
+    .gallery-item { overflow:hidden; position:relative; }
+    .gallery-item img { height:100%; transition:transform .8s cubic-bezier(.2,.8,.2,1); }
+    .gallery-item:hover img { transform:scale(1.03); }
+    .gallery-item:nth-child(1) { grid-row:1/3; }
+    .gallery-item:nth-child(4) { grid-column:2/4; }
+    .gallery-label {
+      position:absolute; left:16px; bottom:14px;
+      color:white; background:rgba(0,0,0,.55);
+      backdrop-filter:blur(8px);
+      padding:7px 10px;
+      font-size:.66rem; letter-spacing:.13em; text-transform:uppercase;
+    }
+
+    /* RESERVATION */
+    .reservation { padding:120px 0; }
+    .reservation-box {
+      display:grid;
+      grid-template-columns:.8fr 1.2fr;
+      gap:70px;
+      padding:60px;
+      background:var(--surface);
+      border:1px solid var(--line);
+    }
+    .reservation-copy p { margin-top:20px; }
+    .form-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .field label { display:block; color:var(--gray); font-size:.72rem; margin-bottom:8px; text-transform:uppercase; letter-spacing:.08em; }
+    .field input, .field select {
+      width:100%; height:52px;
+      border:1px solid var(--line);
+      background:#0d0c0a;
+      color:var(--white);
+      padding:0 14px;
+      outline:none;
+    }
+    .field input:focus, .field select:focus { border-color:var(--gold); }
+    .reservation .btn { width:100%; margin-top:14px; }
+    .reservation-message { min-height:24px; color:var(--gold); font-size:.82rem; margin-top:12px; }
+
+    /* EDITORIAL VALUES */
+    .values { padding:110px 0; background:#11100d; }
+    .values-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:45px; }
+    .value { background:#11100d; padding:42px; }
+    .value .num { color:var(--gold); font-size:.72rem; letter-spacing:.13em; }
+    .value h3 { font-size:2rem; margin:25px 0 10px; }
+
+    /* LOCATION */
+    .location { padding:120px 0; }
+    .location-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:0; border:1px solid var(--line); }
+    .map {
+      min-height:520px;
+      background:
+        linear-gradient(rgba(10,9,7,.18),rgba(10,9,7,.18)),
+        url("https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1400&q=80") center/cover;
+      filter:grayscale(1) contrast(1.1) brightness(.55);
+    }
+    .location-info { padding:55px; background:var(--surface); }
+    .location-info p { margin-top:18px; }
+    .hours { margin:32px 0; display:grid; gap:15px; }
+    .hour { display:flex; justify-content:space-between; gap:20px; border-bottom:1px solid var(--line); padding-bottom:12px; font-size:.85rem; }
+    .hour span:last-child { color:var(--gold); }
+    .location-actions { display:flex; flex-wrap:wrap; gap:10px; }
+
+    /* FINAL CTA */
+    .final-cta {
+      min-height:600px;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      background:
+        linear-gradient(rgba(8,7,5,.63),rgba(8,7,5,.75)),
+        url("https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=2000&q=90") center/cover;
+    }
+    .final-cta .brand { font-size:2rem; color:var(--gold); margin-bottom:16px; }
+    .final-cta h2 { max-width:800px; margin:0 auto 32px; }
+
+    /* FOOTER */
+    footer { padding:70px 0 28px; background:#090806; }
+    .footer-grid { display:grid; grid-template-columns:1.4fr .6fr .6fr; gap:60px; }
+    .footer-brand p { max-width:340px; margin-top:10px; }
+    .footer-col h4 { font-size:.72rem; letter-spacing:.13em; text-transform:uppercase; color:var(--gold); margin-bottom:18px; }
+    .footer-col a { display:block; color:var(--gray); margin:8px 0; font-size:.85rem; }
+    .footer-col a:hover { color:var(--white); }
+    .footer-bottom {
+      border-top:1px solid var(--line);
+      margin-top:50px; padding-top:22px;
+      display:flex; justify-content:space-between; gap:20px;
+      color:#6e6962; font-size:.72rem;
+    }
+    .zelvon { color:var(--gold); }
+
+    /* REVEAL */
+    .reveal { opacity:0; transform:translateY(26px); transition:opacity .75s ease, transform .75s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+
+    /* MOBILE FLOATING CTA */
+    .mobile-reserve {
+      display:none;
+      position:fixed;
+      left:14px; right:14px; bottom:14px;
+      z-index:900;
+      box-shadow:0 10px 30px rgba(0,0,0,.32);
+    }
+
+    @media (max-width: 980px) {
+      .nav-links, .nav-actions .btn { display:none; }
+      .menu-toggle { display:grid; }
+      .header.open { background:rgba(12,11,9,.98); }
+      .header.open .nav { height:auto; min-height:84px; flex-wrap:wrap; padding-bottom:22px; }
+      .header.open .nav-links {
+        display:flex; width:100%; flex-direction:column; align-items:flex-start; gap:18px; padding:10px 0;
+      }
+      .experience-grid, .story-grid, .reservation-box, .location-grid { grid-template-columns:1fr; }
+      .experience-image { height:520px; }
+      .dish-grid { grid-template-columns:1fr 1fr; }
+      .dish-card:last-child { grid-column:1/3; }
+      .story-images { min-height:560px; }
+      .reservation-box { gap:35px; }
+      .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:300px 220px 240px; }
+      .gallery-item:nth-child(1) { grid-row:1/3; }
+      .gallery-item:nth-child(4) { grid-column:1/3; }
+      .values-grid { grid-template-columns:1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .container { width:min(calc(100% - 28px), var(--max)); }
+      .nav { height:72px; }
+      .brand { font-size:1.7rem; }
+      .hero { min-height:92svh; text-align:center; background-position:58% center; }
+      .hero-content { padding-top:70px; margin:auto; }
+      .hero h1 { font-size:clamp(3.5rem, 18vw, 5.4rem); }
+      .hero-copy { font-size:.92rem; }
+      .hero-buttons { justify-content:center; }
+      .hero-buttons .btn { width:100%; }
+      .hero-meta { display:none; }
+      .experience, .dishes, .menu-section, .story, .gallery, .reservation, .values, .location { padding:82px 0; }
+      h2 { font-size:clamp(2.7rem,13vw,4rem); }
+      .section-head { align-items:start; flex-direction:column; margin-bottom:35px; }
+      .experience-grid { gap:40px; }
+      .experience-image { height:470px; }
+      .features { grid-template-columns:1fr; gap:18px; }
+      .dish-grid { grid-template-columns:1fr; }
+      .dish-card:last-child { grid-column:auto; }
+      .food-image { height:350px; }
+      .menu-tabs { justify-content:flex-start; }
+      .cinematic {
+        min-height:540px;
+        background-attachment:scroll;
+      }
+      .story-grid { gap:45px; }
+      .story-images { min-height:480px; }
+      .story-img-main { height:400px; width:83%; }
+      .story-img-small { height:245px; width:56%; border-width:8px; }
+      .gallery-grid { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:260px 200px 210px; }
+      .gallery-item:nth-child(1){grid-row:1/2;grid-column:1/3}
+      .gallery-item:nth-child(4){grid-column:1/3}
+      .reservation-box { padding:28px 20px; }
+      .form-grid { grid-template-columns:1fr; }
+      .value { padding:30px 24px; }
+      .map { min-height:340px; }
+      .location-info { padding:32px 22px; }
+      .footer-grid { grid-template-columns:1fr; gap:35px; }
+      .footer-bottom { flex-direction:column; padding-bottom:75px; }
+      .mobile-reserve { display:flex; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="container nav">
+    <a href="#inicio" class="brand">SAVORA</a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#experiencia">Experiência</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="#reservas" class="btn btn-primary">Reservar mesa</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="hero-content reveal">
+        <div class="eyebrow">Gastronomia contemporânea</div>
+        <h1>Sabores que ficam<br><em>na memória.</em></h1>
+        <p class="hero-copy">Ingredientes selecionados, criatividade e experiências pensadas para transformar cada encontro em um momento especial.</p>
+        <div class="hero-buttons">
+          <a href="#reservas" class="btn btn-primary">Reservar uma mesa</a>
+          <a href="#menu" class="btn btn-outline">Conhecer o menu →</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <span>Ter–Dom • 18h às 23h</span>
+      <span>Localização demonstrativa • São Paulo, SP</span>
+    </div>
+  </section>
+
+  <section class="experience" id="experiencia">
+    <div class="container experience-grid">
+      <div class="experience-image reveal">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=90" alt="Prato contemporâneo cuidadosamente apresentado">
+      </div>
+      <div class="reveal">
+        <div class="eyebrow">Nossa experiência</div>
+        <h2>Mais que uma refeição.</h2>
+        <p>No SAVORA, cada detalhe faz parte da experiência. Da seleção dos ingredientes à apresentação dos pratos, nossa proposta combina sabores contemporâneos com um ambiente acolhedor.</p>
+
+        <div class="features">
+          <div class="feature"><strong>Ingredientes selecionados</strong><span>Cuidado desde a origem.</span></div>
+          <div class="feature"><strong>Cozinha contemporânea</strong><span>Clássicos sob um novo olhar.</span></div>
+          <div class="feature"><strong>Ambiente acolhedor</strong><span>Elegância sem excessos.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dishes">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">Destaques do menu</div>
+          <h2>Criados para surpreender.</h2>
+        </div>
+        <p>Uma seleção conceitual de pratos que traduz a proposta do SAVORA: técnica, simplicidade e apresentação cuidadosa.</p>
+      </div>
+
+      <div class="dish-grid">
+        <article class="dish-card reveal">
+          <div class="food-image">
+            <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=85" alt="Filé com acompanhamento">
+          </div>
+          <div class="dish-info">
+            <div class="dish-top"><h3>Filetto Savora</h3><span class="price">R$ 89</span></div>
+            <p>Filé acompanhado de redução artesanal e vegetais.</p>
+          </div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="food-image">
+            <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=85" alt="Massa fresca cremosa">
+          </div>
+          <div class="dish-info">
+            <div class="dish-top"><h3>Fettuccine della Casa</h3><span class="price">R$ 64</span></div>
+            <p>Massa fresca, molho cremoso, parmesão e ervas.</p>
+          </div>
+        </article>
+
+        <article class="dish-card reveal">
+          <div class="food-image">
+            <img src="https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=900&q=85" alt="Risoto contemporâneo">
+          </div>
+          <div class="dish-info">
+            <div class="dish-top"><h3>Risotto Mediterrâneo</h3><span class="price">R$ 69</span></div>
+            <p>Arroz arbóreo, tomates, ervas frescas e parmesão.</p>
+          </div>
+        </article>
+      </div>
+      <p class="concept-note">* Nomes, descrições e valores exibidos são fictícios e fazem parte deste projeto conceitual.</p>
+      <div class="center-action"><a href="#menu" class="btn btn-outline">Ver menu completo</a></div>
+    </div>
+  </section>
+
+  <section class="menu-section" id="menu">
+    <div class="container menu-wrap">
+      <div class="menu-title reveal">
+        <div class="eyebrow">Menu SAVORA</div>
+        <h2>Escolha seu momento.</h2>
+      </div>
+
+      <div class="menu-tabs reveal" role="tablist">
+        <button class="menu-tab active" data-tab="entradas">Entradas</button>
+        <button class="menu-tab" data-tab="principais">Principais</button>
+        <button class="menu-tab" data-tab="massas">Massas</button>
+        <button class="menu-tab" data-tab="sobremesas">Sobremesas</button>
+        <button class="menu-tab" data-tab="bebidas">Bebidas</button>
+      </div>
+
+      <div class="menu-panels reveal">
+        <div class="menu-panel active" id="entradas">
+          <div class="menu-item"><div class="menu-item-line"><h3>Bruschetta Savora</h3><span class="menu-dots"></span><strong>R$ 32</strong></div><p>Tomates confitados • manjericão • pão artesanal</p></div>
+          <div class="menu-item"><div class="menu-item-line"><h3>Burrata della Casa</h3><span class="menu-dots"></span><strong>R$ 48</strong></div><p>Burrata • pesto • tomates • azeite extravirgem</p></div>
+          <div class="menu-item"><div class="menu-item-line"><h3>Carpaccio Contemporâneo</h3><span class="menu-dots"></span><strong>R$ 45</strong></div><p>Filé • parmesão • alcaparras • folhas frescas</p></div>
+        </div>
+
+        <div class="menu-panel" id="principais">
+          <div class="menu-item"><div class="menu-item-line"><h3>Filetto Savora</h3><span class="menu-dots"></span><strong>R$ 89</strong></div><p>Filé • redução artesanal • vegetais</p></div>
+          <div class="menu-item"><div class="menu-item-line"><h3>Peixe do Mediterrâneo</h3><span class="menu-dots"></span><strong>R$ 82</strong></div><p>Peixe grelhado • ervas • legumes assados</p></div>
+          <div class="menu-item"><div class="menu-item-line"><h3>Pollo alle Erbe</h3><span class="menu-dots"></span><strong>R$ 67</strong></div><p>Frango • ervas frescas • purê artesanal</p></div>
+        </div>
+
+        <div class="menu-panel" id="massas">
+          <div class="menu-item"><div class="menu-item-line"><h3>Fettuccine della Casa</h3><span class="menu-dots"></span><strong>R$ 64</strong></div><p>Massa fresca • parmesão • ervas</p></div>
+          <div class="menu-item"><div class="menu-item-line"><h3>Ravioli Artesanal</h3><span class="menu-dots"></span><strong>R$ 68</strong></div><p>Massa recheada • molho da casa</p></div>
+          <div class="menu-item"><div class="menu-item-line"><h3>Spaghetti Pomodoro</h3><span class="menu-dots"></span><strong>R$ 52</strong></div><p>Tomate italiano • manjericão • parmesão</p></div>
+        </div>
+
+        <div class="menu-panel" id="sobremesas">
+          <div class="menu-item"><div class="menu-item-line"><h3>Tiramisù Savora</h3><span class="menu-dots"></span><strong>R$ 34</strong></div><p>Café • mascarpone • cacau</p></div>
+          <div class="menu-item"><div class="menu-item-line"><h3>Panna Cotta</h3><span class="menu-dots"></span><strong>R$ 31</strong></div><p>Baunilha • frutas vermelhas</p></div>
+          <div class="menu-item"><div class="menu-item-line"><h3>Dolce al Cioccolato</h3><span class="menu-dots"></span><strong>R$ 36</strong></div><p>Chocolate intenso • creme suave</p></div>
+        </div>
+
+        <div class="menu-panel" id="bebidas">
+          <div class="menu-item"><div class="menu-item-line"><h3>Spritz della Casa</h3><span class="menu-dots"></span><strong>R$ 36</strong></div><p>Aperitivo cítrico • soda • especiarias</p></div>
+          <div class="menu-item"><div class="menu-item-line"><h3>Mocktail Mediterrâneo</h3><span class="menu-dots"></span><strong>R$ 28</strong></div><p>Frutas cítricas • ervas • água com gás</p></div>
+          <div class="menu-item"><div class="menu-item-line"><h3>Água San Pellegrino</h3><span class="menu-dots"></span><strong>R$ 16</strong></div><p>Água mineral com gás • 500 ml</p></div>
+        </div>
+      </div>
+
+      <p class="concept-note">* Cardápio e valores exclusivamente demonstrativos.</p>
+    </div>
+  </section>
+
+  <section class="cinematic">
+    <div class="container">
+      <div class="cinematic-content reveal">
+        <div class="eyebrow">Uma experiência para compartilhar</div>
+        <h2>Momentos que merecem um ambiente à altura.</h2>
+        <p>Jantares especiais, encontros e ocasiões que ganham significado quando cada detalhe foi pensado para receber bem.</p>
+        <a href="#reservas" class="text-link">Reservar mesa →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="sobre">
+    <div class="container story-grid">
+      <div class="story-copy reveal">
+        <div class="eyebrow">Nossa história</div>
+        <h2>Cozinha feita para criar memórias.</h2>
+        <p>O SAVORA nasceu da ideia de unir boa gastronomia, simplicidade e cuidado em cada detalhe.</p>
+        <p>Nossa cozinha valoriza ingredientes selecionados e combina referências clássicas com uma interpretação contemporânea.</p>
+      </div>
+
+      <div class="story-images reveal">
+        <img class="story-img-main" src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1000&q=90" alt="Chef preparando um prato">
+        <img class="story-img-small" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=90" alt="Interior elegante de restaurante">
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" id="galeria">
+    <div class="container">
+      <div class="reveal">
+        <div class="eyebrow">Galeria</div>
+        <h2>Conheça o SAVORA.</h2>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=85" alt="Ambiente do restaurante"><span class="gallery-label">Ambiente</span></div>
+        <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=85" alt="Prato servido"><span class="gallery-label">Prato</span></div>
+        <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=700&q=85" alt="Sobremesa"><span class="gallery-label">Dolce</span></div>
+        <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1100&q=85" alt="Salão contemporâneo"><span class="gallery-label">Restaurante</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reservation" id="reservas">
+    <div class="container">
+      <div class="reservation-box reveal">
+        <div class="reservation-copy">
+          <div class="eyebrow">Reservas</div>
+          <h2>Reserve sua mesa.</h2>
+          <p>Explore uma demonstração de uma interface de reservas criada para o projeto SAVORA.</p>
+        </div>
+
+        <form id="reservationForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="date">Data</label>
+              <input type="date" id="date" required>
+            </div>
+            <div class="field">
+              <label for="time">Horário</label>
+              <select id="time" required>
+                <option value="">Selecionar</option>
+                <option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option><option>22:00</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="people">Pessoas</label>
+              <select id="people" required>
+                <option value="">Selecionar</option>
+                <option>1 pessoa</option><option>2 pessoas</option><option>3 pessoas</option><option>4 pessoas</option><option>5 pessoas</option><option>6 pessoas</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">Ver disponibilidade</button>
+          <div class="reservation-message" id="reservationMessage" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="values">
+    <div class="container">
+      <div class="reveal">
+        <div class="eyebrow">A experiência SAVORA</div>
+        <h2>Detalhes que fazem parte da mesa.</h2>
+      </div>
+
+      <div class="values-grid">
+        <article class="value reveal"><span class="num">01</span><h3>Ambiente</h3><p>Conforto e sofisticação em cada detalhe.</p></article>
+        <article class="value reveal"><span class="num">02</span><h3>Gastronomia</h3><p>Ingredientes selecionados e apresentações cuidadosas.</p></article>
+        <article class="value reveal"><span class="num">03</span><h3>Atendimento</h3><p>Uma experiência pensada do início ao fim.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="location" id="contato">
+    <div class="container location-grid reveal">
+      <div class="map" role="img" aria-label="Mapa visual demonstrativo"></div>
+      <div class="location-info">
+        <div class="eyebrow">Localização</div>
+        <h2>Venha viver essa experiência.</h2>
+        <p><strong>Localização demonstrativa — Projeto conceitual.</strong><br>Alameda Savora, 120 — São Paulo, SP</p>
+
+        <div class="hours">
+          <div class="hour"><span>Terça — Quinta</span><span>18:00 — 23:00</span></div>
+          <div class="hour"><span>Sexta — Domingo</span><span>18:00 — 00:00</span></div>
+        </div>
+
+        <div class="location-actions">
+          <button class="btn btn-outline demo-btn">Ver no mapa</button>
+          <button class="btn btn-primary demo-btn">Entrar em contato</button>
+        </div>
+        <div class="reservation-message demo-message"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="container reveal">
+      <div class="brand">SAVORA</div>
+      <h2>Sua próxima experiência começa aqui.</h2>
+      <a href="#reservas" class="btn btn-primary">Reservar uma mesa</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">SAVORA</div>
+        <p>Sabores que ficam na memória.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <a href="#menu">Menu</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#reservas">Reservas</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Social</h4>
+        <a href="#" class="demo-link">Instagram</a>
+        <a href="#" class="demo-link">Facebook</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 SAVORA — Projeto conceitual.</span>
+      <span>Projeto desenvolvido pela <a class="zelvon" href="../zelvon.html">ZELVON</a>.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="#reservas" class="btn btn-primary mobile-reserve">Reservar mesa</a>
+
+<script>
+  const header = document.getElementById("header");
+  const menuToggle = document.getElementById("menuToggle");
+
+  window.addEventListener("scroll", () => {
+    header.classList.toggle("scrolled", window.scrollY > 30);
+  });
+
+  menuToggle.addEventListener("click", () => {
+    header.classList.toggle("open");
+    menuToggle.textContent = header.classList.contains("open") ? "✕" : "☰";
+  });
+
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+      header.classList.remove("open");
+      menuToggle.textContent = "☰";
+    });
+  });
+
+  const tabs = document.querySelectorAll(".menu-tab");
+  const panels = document.querySelectorAll(".menu-panel");
+
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      tabs.forEach(t => t.classList.remove("active"));
+      panels.forEach(p => p.classList.remove("active"));
+      tab.classList.add("active");
+      document.getElementById(tab.dataset.tab).classList.add("active");
+    });
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+  const form = document.getElementById("reservationForm");
+  const message = document.getElementById("reservationMessage");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    message.textContent = "Demonstração de interface de reserva — nenhuma reserva real foi criada.";
+  });
+
+  document.querySelectorAll(".demo-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelector(".demo-message").textContent = "Ação demonstrativa deste projeto conceitual.";
+    });
+  });
+
+  document.querySelectorAll(".demo-link").forEach(link => {
+    link.addEventListener("click", e => e.preventDefault());
+  });
+
+  // Evita escolher datas anteriores à data atual.
+  const dateInput = document.getElementById("date");
+  const now = new Date();
+  const localISO = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().split("T")[0];
+  dateInput.min = localISO;
+</script>
+</body>
+</html>
